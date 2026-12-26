@@ -373,7 +373,7 @@ function mergeRecipe(z){
  if(idx<0)data.push(x)
  else if((data[idx].rev||0)<z.rev)data[idx]=x
 }
-const gristDoc='',gristTable='Table1', gristForm=''
+const gristDoc='dHHnhUuPLvot',gristTable='Table1', gristForm='qAnEuotb6GoY5We6Eyi1RJ'
 const api='https://docs.getgrist.com/api/docs/'+encodeURIComponent(gristDoc)+'/tables/'+gristTable+'/records'
 const localKey='atable-v1-local'
 function localRows(){return JSON.parse(localStorage.getItem(localKey)||'[]')}
@@ -403,9 +403,9 @@ async function saveVersion(entry){
  localStorage.setItem(localKey,JSON.stringify([...all,saved]))
  return saved
  }
- const fields={A:JSON.stringify(entry),B:entry.t,C:entry.id}
- const url=gristForm?'https://docs.getgrist.com/api/s/'+gristForm+'/tables/'+gristTable+'/records':api
- const r=await fetch(url,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({records:[{fields}]})})
+ const fields={A:JSON.stringify(entry),B:'Recette · '+entry.t,C:entry.id}
+ const url=gristForm?'https://docs.getgrist.com/api/s/'+gristForm+'/tables/'+gristTable+'/records?utm_source=grist-forms':api
+ const r=await fetch(url,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({records:[{fields}]})})
  if(!r.ok)throw Error()
  const saved=(await revisions()).filter(x=>x.id===entry.id).at(-1)
  if(!saved||saved.rev<=entry.rev||!['t','c','i','p','s','pic'].every(k=>saved[k]===entry[k]))throw Error()
